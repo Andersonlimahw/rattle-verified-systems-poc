@@ -1,0 +1,41 @@
+// Caller owns the storage and keeps (head, used) together between calls.
+// Full rings apply backpressure. No sample may overwrite an unread sample.
+ghost { from native.List use get_or, set };
+
+#[total]
+pub fn push(cells: &mut [u32], head: usize, used: usize, value: u32) -> usize
+    requires { head < length cells.old }
+    requires { used ≤ length cells.old }
+    ensures transition { (cells.new, result) ≡ specs.enqueue cells.old head used value }
+    ensures count { result ≡ min (used + 1) (length cells.old) }
+    ensures full { used ≡ length cells.old → cells.new ≡ cells.old }
+    ensures write { used < length cells.old → cells.new ≡ set cells.old (specs.slot (length cells.old) head used) value }
+{
+    let cap = cells.len();
+    if used == cap {
+        return used;
+    }
+    let remaining = cap - head;
+    // Avoid computing (head + used) % cap, which can overflow before reduction.
+    if used < remaining {
+        cells[head + used] = value;
+    } else {
+        cells[used - remaining] = value;
+    }
+    used + 1
+}
+
+// Return (present, new head, new count, sample). Zero is also a valid sample.
+#[total]
+pub fn pop(cells: &[u32], head: usize, used: usize) -> (bool, usize, usize, u32)
+    requires { head < length cells.now }
+    requires { used ≤ length cells.now }
+    ensures empty { used ≡ 0 → result ≡ (false, head, 0, 0) }
+    ensures read { 0 < used → result ≡ (true, specs.advance (length cells.now) head, used - 1, get_or cells.now head 0) }
+{
+    if used == 0 {
+        return (false, head, 0, 0);
+    }
+    let next = if head + 1 == cells.len() { 0 } else { head + 1 };
+    (true, next, used - 1, cells[head])
+}

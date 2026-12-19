@@ -1,0 +1,12 @@
+*
+!BUILD.bazel
+!MODULE.bazel
+!.bazelversion
+!rattle.rev
+!antt-project.json
+!model/
+!specs/
+!proofs/
+!src/
+!scripts/
+!tests/

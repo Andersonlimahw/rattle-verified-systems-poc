@@ -1,0 +1,90 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
+from Rattle.systems.specs use advance, ceiling, decode, enqueue, slot, transfer
+from native.List use get_or, get_or-set-ne, get_or-set_same, length, set
+from std.Bool use false, true
+from std.List use List
+from std.Logic use ◌≢◌
+from std.Path use ◌≡◌
+
+-- Every live offset names a real cell. Two distinct live offsets never alias.
+pub slot_bound : (c h i : ℕ) → h < c → i < c → slot c h i < c
+slot_bound c h i head_ok room = grind
+
+pub distinct : (c h i j : ℕ) → h < c → i < j → j < c → slot c h j ≢ slot c h i
+distinct c h i j head_ok earlier room equal = grind
+
+pub oldest : (c h : ℕ) → h < c → slot c h 0 ≡ h
+oldest c h ok = grind
+
+pub full : (xs : List ℕ) (h v : ℕ) → enqueue xs h (length xs) v ≡ (xs, length xs)
+full xs h v = grind
+
+pub appended : (xs : List ℕ) (h n v : ℕ)
+    → n < length xs
+    → enqueue xs h n v ≡ (set xs (slot (length xs) h n) v, n + 1)
+appended xs h n v room = grind
+
+pub count_bound : (xs : List ℕ) (h n v : ℕ) → n ≤ length xs → (enqueue xs h n v).1 ≤ length xs
+count_bound xs h n v ok = grind
+
+pub written : (xs : List ℕ) (h n v : ℕ)
+    → h < length xs
+    → n < length xs
+    → get_or (set xs (slot (length xs) h n) v) (slot (length xs) h n) 0 ≡ v
+written xs h n v head_ok room =
+    get_or-set_same xs (slot (length xs) h n) v 0 (slot_bound (length xs) h n head_ok room)
+
+pub preserves_live : (xs : List ℕ) (h n v i : ℕ)
+    → h < length xs
+    → i < n
+    → n < length xs
+    → get_or (set xs (slot (length xs) h n) v) (slot (length xs) h i) 0
+      ≡ get_or xs (slot (length xs) h i) 0
+preserves_live xs h n v i head_ok live room =
+    get_or-set-ne xs (slot (length xs) h n) (slot (length xs) h i) v 0
+      (distinct (length xs) h i n head_ok live room)
+
+pub head_bound : (c h : ℕ) → h < c → advance c h < c
+head_bound c h ok = grind
+
+-- After consuming the oldest entry, each remaining entry moves one logical place.
+pub fifo : (c h i : ℕ) → h < c → i + 1 < c → slot c (advance c h) i ≡ slot c h (i + 1)
+fifo c h i ok live = grind
+
+-- This sum lives in ℕ and may exceed either account's representation.
+pub conserved : (a b n : ℕ) → (transfer a b n).1 + (transfer a b n).2 ≡ a + b
+conserved a b n = grind
+
+pub fits : (a b n : ℕ)
+    → a ≤ ceiling
+    → b ≤ ceiling
+    → ((transfer a b n).1 ≤ ceiling) × ((transfer a b n).2 ≤ ceiling)
+fits a b n left right = (grind, grind)
+
+pub paid : (a b n : ℕ) → n ≤ a → b + n ≤ ceiling → transfer a b n ≡ (true, a - n, b + n)
+paid a b n funds room = grind
+
+pub insolvent : (a b n : ℕ) → a < n → transfer a b n ≡ (false, a, b)
+insolvent a b n short = grind
+
+pub overflow : (a b n : ℕ) → b ≤ ceiling → ceiling < b + n → transfer a b n ≡ (false, a, b)
+overflow a b n bounded full = grind
+
+-- Establish the exact acceptance criterion, including both directions.
+pub accepted : (xs : List ℕ)
+    → (decode xs).0 ≡ true
+    → (2 + get_or xs 0 0 ≡ length xs) × ((decode xs).1 ≡ get_or xs 1 0)
+accepted xs ok = (grind, grind)
+
+pub complete : (xs : List ℕ) → 2 + get_or xs 0 0 ≡ length xs → decode xs ≡ (true, get_or xs 1 0)
+complete xs exact = grind
+
+pub rejected : (xs : List ℕ) → length xs ≢ 2 + get_or xs 0 0 → decode xs ≡ (false, 0)
+rejected xs mismatch = grind
+
+pub header_safe : (xs : List ℕ) → (decode xs).0 ≡ true → 1 < length xs
+header_safe xs ok = let size = (accepted xs ok).0 in omega
+
+pub payload_safe :
+    (xs : List ℕ) (i : ℕ) → (decode xs).0 ≡ true → i < get_or xs 0 0 → 2 + i < length xs
+payload_safe xs i ok inside = let size = (accepted xs ok).0 in omega

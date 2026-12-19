@@ -1,0 +1,12 @@
+/target/
+/antt-cache/
+/.cargo-home/
+/.rustup/
+/.tmp/
+/bazel-*
+/MODULE.bazel.lock
+*.oantt
+*.rti
+*.cache
+.env*
+.DS_Store

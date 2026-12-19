@@ -1,0 +1,15 @@
+// A pure transition between distinct accounts, in integer minor units.
+// The caller commits both balances together only when the first field is true.
+#[total]
+pub fn transfer(a: u64, b: u64, amount: u64) -> (bool, u64, u64)
+    ensures outcome { result ≡ specs.transfer a b amount }
+    ensures conservation { result.1 + result.2 ≡ a + b }
+{
+    if amount > a {
+        return (false, a, b);
+    }
+    if amount > u64::MAX - b {
+        return (false, a, b);
+    }
+    (true, a - amount, b + amount)
+}

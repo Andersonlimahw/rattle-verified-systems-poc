@@ -1,0 +1,28 @@
+#![targets("x86_64-linux")]
+
+mod frame;
+mod ledger;
+mod ring;
+
+// A linked, deterministic smoke scenario. Exit status zero is the contract.
+#[total]
+fn main() -> u8
+    ensures { result ≡ 0 }
+{
+    let mut samples = [0u32, 7];
+    let used = ring::push(&mut samples, 1, 1, 9);
+    let first = ring::pop(&samples, 1, used);
+    let second = ring::pop(&samples, first.1, first.2);
+    let payment = ledger::transfer(90, 10, 15);
+    let frame = frame::decode(&[1u8, 42, 99]);
+    if first.3 != 7 || second.3 != 9 {
+        return 1;
+    }
+    if !payment.0 || payment.1 != 75 || payment.2 != 25 {
+        return 2;
+    }
+    if !frame.0 || frame.1 != 42 {
+        return 3;
+    }
+    0
+}

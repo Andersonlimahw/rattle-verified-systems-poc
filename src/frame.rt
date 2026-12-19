@@ -1,0 +1,15 @@
+// One complete datagram, no padding. The success flag distinguishes kind zero.
+// Read the length only after validating the header, and reject trailing bytes.
+#[total]
+pub fn decode(bytes: &[u8]) -> (bool, u8)
+    ensures outcome { result ≡ specs.decode bytes.now }
+{
+    if bytes.len() < 2 {
+        return (false, 0);
+    }
+    let payload = bytes[0] as usize;
+    if payload != bytes.len() - 2 {
+        return (false, 0);
+    }
+    (true, bytes[1])
+}

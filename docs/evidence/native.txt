@@ -1,0 +1,54 @@
+model/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+model/systems/specs.antt: 7 declaration(s) admitted, 0 rejected, 0 with holes
+model/systems/Laws.antt: 20 declaration(s) admitted, 0 rejected, 0 with holes
+model/systems.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `Rattle`: 4 module(s), 27 declaration(s) admitted, 0 not, with 47 module(s) of its dependencies (47 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 618 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 4 module(s), 27 declaration(s) admitted, 0 not, in 0.75 s
+model/systems/Laws.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+model/systems/Laws.antt: note: a native extension is enabled, and `antt check` uses none in a core file: this print may not check by itself
+model/systems/specs.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+model/systems/Laws.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+kernel: new
+checked: 1129 items
+native extensions enabled: nat; items that took an answer from native code: 102
+-- content hash of the statement of "Rattle.systems.Laws.slot_bound": d213abd2adf039c21cb9e0dfe6cdee08f97d2e45c2c42a29687de1a8decc26cc; 0 level parameters
+-- it rests on 160 other items; items that took an answer from native code: 2; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.distinct": a4cd32059d8dd2bbc80343ff572ddefbf76e10f9729c4b8314003d468a011382; 0 level parameters
+-- it rests on 171 other items; items that took an answer from native code: 2; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.oldest": add479199f924e91b17f8bf7d64e12d8c96483bbaf9b078be44a9b48a603db6b; 0 level parameters
+-- it rests on 164 other items; items that took an answer from native code: 3; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.full": 8da5431684e7cfbf7779336e6976a4a6a78e26a8377f0e26ab09f8dd4c2a4be6; 0 level parameters
+-- it rests on 153 other items; items that took an answer from native code: 5; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.appended": 61d106caf79653c7e08091af398c0e9ddc37af05ea807948c61e605430ac7875; 0 level parameters
+-- it rests on 143 other items; items that took an answer from native code: 6; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.count_bound": ba330456eadc8317565f0eb6e73d91efde07735508be9be886413252035b7112; 0 level parameters
+-- it rests on 158 other items; items that took an answer from native code: 6; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.written": 9e8e6b269a0cd6e3b22b26c67d004c6c5e064e04ef446c5ebb00ddaf110d7949; 0 level parameters
+-- it rests on 1267 other items; items that took an answer from native code: 65; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.preserves_live": ed8d1c82ad74ac4855ca2ca003eefcefca5104fcfb7e2abd498310ea4773f15b; 0 level parameters
+-- it rests on 183 other items; items that took an answer from native code: 8; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.head_bound": e5f49179f3ee2ca34fbd7f436f1d9330aac593f001afe12d2c9922385fcbe50d; 0 level parameters
+-- it rests on 145 other items; items that took an answer from native code: 2; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.fifo": 418ffd1072f464c07d38e4622a08b15c5922d7b2fc112d807045bbb87cb5ec7a; 0 level parameters
+-- it rests on 173 other items; items that took an answer from native code: 4; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.conserved": 454984ea4d8e0050fcc27ab964ca989ab529cfc8025829c3f25fa13898e1ad52; 0 level parameters
+-- it rests on 168 other items; items that took an answer from native code: 2; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.fits": e0c6807c3228338295b4eb248ef8937c36251a869cbb91058f11ead0111fe19a; 0 level parameters
+-- it rests on 167 other items; items that took an answer from native code: 3; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.paid": 07c944fe5f5183e71943f5dafc920d75b58e744c6e9888d031cfc81526d4f341; 0 level parameters
+-- it rests on 165 other items; items that took an answer from native code: 3; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.insolvent": 7946827f740bc847f9795803a088d2c1b7ba541a451ed6b04ffa4f25f6333b3f; 0 level parameters
+-- it rests on 148 other items; items that took an answer from native code: 2; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.overflow": b676b7e4438e8f287f49e1b179030bae1b645fa1e21fb7d6ee1120325328a7e5; 0 level parameters
+-- it rests on 168 other items; items that took an answer from native code: 3; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.accepted": e6e07a9d9c7e24c0b57626d34a0c5633d89c0351d1cb8e9f180fa2d0bfffdd37; 0 level parameters
+-- it rests on 146 other items; items that took an answer from native code: 6; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.complete": c7b6f9bced8717269abd66a42223747f3970c6d26a7abb60a1862d611d73e677; 0 level parameters
+-- it rests on 150 other items; items that took an answer from native code: 6; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.rejected": 7465671fd1902c230fc85ff5c2a6d98b63c3c35907154fbe3e238f905ae2d63b; 0 level parameters
+-- it rests on 40 other items; items that took an answer from native code: 6; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.header_safe": 4906bbcefefa664195f0bc23cc11b9083485db814072c7514c93fb7ed9366039; 0 level parameters
+-- it rests on 152 other items; items that took an answer from native code: 8; axioms: none
+-- content hash of the statement of "Rattle.systems.Laws.payload_safe": 062c24eab7270ea53c264d38deb115249786fa578402d1d3d2713194a0deb334; 0 level parameters
+-- it rests on 152 other items; items that took an answer from native code: 8; axioms: none
+passed

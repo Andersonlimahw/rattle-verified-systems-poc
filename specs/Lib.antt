@@ -1,0 +1,31 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌
+from native.Bool use eqb, leb, ltb
+from native.List use get_or, length, set
+from std.Bool use Bool, cond, false, true, ◌&&◌
+from std.List use List
+
+-- Distance to the end is representable even when head + offset is not.
+abbrev pub slot : ℕ → ℕ → ℕ → ℕ
+slot cap head offset = cond (ltb offset (cap - head)) (head + offset) (offset - (cap - head))
+
+abbrev pub advance : ℕ → ℕ → ℕ
+advance cap head = cond (eqb (head + 1) cap) 0 (head + 1)
+
+-- A complete push transition, including the full-buffer policy.
+abbrev pub enqueue : List ℕ → ℕ → ℕ → ℕ → List ℕ × ℕ
+enqueue xs h n v = cond (eqb n (length xs)) (xs, n) (set xs (slot (length xs) h n) v, n + 1)
+
+-- Amounts are integer minor units. Never add the two balances in a register.
+abbrev pub ceiling : ℕ
+ceiling = 18446744073709551615
+
+abbrev pub transfer : ℕ → ℕ → ℕ → Bool × ℕ × ℕ
+transfer a b n = cond (leb n a && leb n (ceiling - b)) (true, a - n, b + n) (false, a, b)
+
+-- Datagram: one length octet, one kind octet and exactly that many payload bytes.
+-- get_or is total. The size predicate prevents its default from validating a short frame.
+abbrev pub valid : List ℕ → Bool
+valid bytes = eqb (length bytes) (2 + get_or bytes 0 0)
+
+abbrev pub decode : List ℕ → Bool × ℕ
+decode bytes = cond (valid bytes) (true, get_or bytes 1 0) (false, 0)
